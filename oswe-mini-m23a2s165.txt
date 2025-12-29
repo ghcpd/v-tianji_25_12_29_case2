@@ -1,0 +1,114 @@
+User: Prompt
+
+You are maintaining an existing frontend Todo application that is functional but evolving organically as contributors add features over time.
+
+Please review the current state of the project and outline a high-level roadmap and milestone structure that would help guide and coordinate future development.
+
+Focus on planning for collaboration, not on listing individual features.
+
+Your response should:
+
+Identify why a roadmap or milestones are needed at this stage
+
+Organize future work into 2–3 phases or milestones, with clear goals
+
+Explain how the milestones help contributors align and work in parallel
+
+Highlight key uncertainties, dependencies, or decision points
+
+Clarify what is intentionally out of scope or “not now”
+
+⚠️ Do not assume unlimited time or contributors.
+⚠️ Do not present the roadmap as a fixed or final commitment.
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: # Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+
+## Why a roadmap is needed ✅
+- The codebase is functional but has grown organically — a lightweight roadmap reduces duplicated effort and onboarding friction.
+- Milestones create clear, timeboxed goals so a small team (1–3 maintainers) or occasional contributors can work in parallel without blocking each other.
+
+---
+
+## High-level milestone structure (3 phases) — goals, artifacts, and acceptance criteria
+
+### Milestone 1 — Stabilize & Onboard (2–4 weeks)
+Goal: make the repo easy to contribute to and ensure core behavior is reliable.
+- Key outcomes:
+  - Clear contribution flow: update CONTRIBUTING.md, add issue/PR templates, establish labels and milestone names.
+  - CI + tests baseline: add unit tests for `hooks/useTasks.ts` and critical components; require passing CI for merges.
+  - API contract & types locked: document `utils/api.ts` and `types.ts` (small "API contract" doc).
+- Acceptance criteria:
+  - CONTRIBUTING + ISSUE templates present and referenced in README.md
+  - CI passes, basic test coverage (e.g., critical paths covered)
+  - 1–2 onboarding issues that a new contributor can complete
+- Why first: reduces noise and speeds all future work.
+
+### Milestone 2 — Extendability & Parallel Development (3–6 weeks)
+Goal: enable feature teams to add UI/UX or integrations in parallel with minimal coordination.
+- Key outcomes:
+  - Stable public component & hook contracts (`TaskList`, `TaskItem`, `useTasks`) — add small API/props docs.
+  - Introduce feature-branch conventions, labels for "stack" (ui / infra / tests), and lightweight RFC process for larger changes.
+  - Add Storybook or visual regression baseline (optional minimal setup) for component validation.
+- Acceptance criteria:
+  - Documented component/hook contracts in README.md or `docs/`
+  - 2 independent feature PRs merged without conflicts (demonstrates parallel work)
+- Parallelization: UI teams can use component contracts while infra handles CI/tests.
+
+### Milestone 3 — Quality, Observability & Release Readiness (2–4 weeks)
+Goal: make the app dependable for users and maintainers.
+- Key outcomes:
+  - End-to-end smoke tests and accessibility baseline (axe/lighthouse checks).
+  - Performance and bundle-size guardrails; build script in package.json updated.
+  - Release checklist + semantic versioning policy; update README.md.
+- Acceptance criteria:
+  - Passing e2e / accessibility checks on CI
+  - Release checklist documented and one release performed (tag + changelog)
+- Result: predictable releases and reduced regressions.
+
+---
+
+## How milestones enable contributors to work in parallel 🔧
+- Define clear interfaces (contract-first): when `useTasks` and component props are stable, multiple contributors can implement features independently.
+- Cross-cutting shared tasks (tests, docs, CI) are scoped to early milestones so later work focuses on feature development.
+- Use labels/milestones + small, well-scoped issues to allow multiple people to pick non-overlapping workstreams (UI, tests, infra).
+
+---
+
+## Key uncertainties, dependencies & decision points ⚠️
+- Backend/API surface: whether sync is purely local (storage) or server-backed — affects `utils/api.ts` and `hooks/useTasks.ts`.
+- State management strategy: keep lightweight hooks or adopt global store (Redux/Context) — decision impacts many components.
+- CI resources & maintainers: available CI minutes and reviewers determine realistic scope per milestone.
+- Design system choice (if any): Storybook + tokens vs ad‑hoc Tailwind styles.
+
+---
+
+## What’s intentionally out of scope / “not now” 🚫
+- Large rewrites (full architecture migration) — prefer incremental improvements.
+- Major backend overhauls or adding real-time sync unless a concrete product need and backend capacity exist.
+- Full accessibility/performance deep-dive audits — aim for baselines now, deeper audits later.
+
+---
+
+## Collaboration & process recommendations (practical, low overhead) 💡
+- Timebox milestones (2–6 week windows) and treat them as adjustable.
+- Create lightweight RFCs for cross-cutting changes; reserve design/architecture calls for decisions.
+- Use these repository artifacts for alignment:
+  - CONTRIBUTING.md — contributor workflow
+  - ISSUES.md / GitHub milestones — work planning
+  - README.md — high‑level contracts and quick start
+- Define “milestone owner” (rotating) to triage PRs/issues for that milestone.
+
+---
+
+## Next pragmatic steps (recommended)
+1. Create the three GitHub milestones and 6 starter issues (onboarding + CI + docs + 2 component contracts + release checklist).
+2. Update CONTRIBUTING.md and add PR templates.
+3. Triage dependencies: decide state-management and API contract (small RFC).
+
+> This is a lightweight, adaptable plan designed for a small team and limited resources — not a fixed contract. Would you like me to create the milestone issues and update CONTRIBUTING.md now?
