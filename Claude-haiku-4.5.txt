@@ -1,0 +1,100 @@
+User: Prompt
+
+You are maintaining an existing frontend Todo application that is functional but evolving organically as contributors add features over time.
+
+Please review the current state of the project and outline a high-level roadmap and milestone structure that would help guide and coordinate future development.
+
+Focus on planning for collaboration, not on listing individual features.
+
+Your response should:
+
+Identify why a roadmap or milestones are needed at this stage
+
+Organize future work into 2–3 phases or milestones, with clear goals
+
+Explain how the milestones help contributors align and work in parallel
+
+Highlight key uncertainties, dependencies, or decision points
+
+Clarify what is intentionally out of scope or “not now”
+
+⚠️ Do not assume unlimited time or contributors.
+⚠️ Do not present the roadmap as a fixed or final commitment.
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case2/PROJECT_DESCRIPTION.md#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case2/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case2/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case2/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case2/package.json)
+
+Now let me check the App.tsx to understand the current implementation: 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case2/src/App.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case2/src/types.ts)
+
+Perfect. Now I have a comprehensive understanding of the project state. Let me create a strategic roadmap document that addresses the user's request. 
+
+Created [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_25_12_29_case2/ROADMAP.md)
+
+Perfect. I've created a comprehensive roadmap document for the TaskFlow project. Here's what I've delivered:
+
+## **TaskFlow Roadmap & Milestone Planning**
+
+### **Why a Roadmap is Needed**
+The project has stable core functionality but suffers from **organizational fragmentation**: ~15 partially-done features, no contributor coordination structure, and mounting technical debt. Without clear structure, contributors can't work in parallel effectively or make informed prioritization decisions.
+
+### **Three-Phase Structure**
+
+**Phase 1: Consolidate & Stabilize (Weeks 1–3)**
+- Integrate unused components (Tags, Statistics, Search, Sort)
+- Establish baseline testing and strict TypeScript types
+- Clarify data layer with useTasks hook migration
+- Gate: Phase 2 waits until Phase 1 is stable
+
+**Phase 2: Extend & Scale (Weeks 4–8)**
+- Implement real backend API (decision point: Firebase vs. custom Node)
+- Add user authentication and settings persistence
+- Improve bulk actions and task notifications
+- Contingent on Phase 1 success and decision clarity
+
+**Phase 3: Polish & Growth (Weeks 9+, optional)**
+- Mobile-first responsive redesign
+- Performance optimization and offline support
+- Collaboration features *only if user demand justifies*
+
+### **How Milestones Enable Collaboration**
+- **Parallel work without conflict**: Contributors know when to start/finish and why
+- **Transparent dependencies**: API migration blocks some work; this is visible
+- **Prioritization mechanism**: Roadmap answers "what's next?" without debate
+- **Review predictability**: PRs are evaluated against phase scope, not vague standards
+- **Explicit scope limits**: Clearly states what's "not now" (drag-and-drop, recurring tasks, integrations, etc.)
+
+### **Key Decision Points**
+- Backend technology (before Phase 2 starts)
+- Real-time vs. polling sync
+- Authentication strategy
+- Mobile vs. desktop priority
+- Collaboration demand (gather user feedback, don't assume)
+
+### **Realistic Resource Assumptions**
+- 1–2 contributors: Sequential phases, 12+ weeks total
+- 3–5 contributors: Parallel prep work, ~9 weeks possible
+- 5+ contributors: Full parallelization with coordinated leads
+
+### **Quick Phase 1 Checklist**
+12 concrete outcomes (enable priority/due date, integrate components, add tests, enable strict TypeScript, document API contract for Phase 2)
+
+The document is saved as ROADMAP.md and ready to guide contributor collaboration while remaining flexible and realistic about constraints.
+
+Made changes.
