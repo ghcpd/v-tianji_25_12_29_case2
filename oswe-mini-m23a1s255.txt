@@ -1,0 +1,139 @@
+User: Prompt
+
+You are maintaining an existing frontend Todo application that is functional but evolving organically as contributors add features over time.
+
+Please review the current state of the project and outline a high-level roadmap and milestone structure that would help guide and coordinate future development.
+
+Focus on planning for collaboration, not on listing individual features.
+
+Your response should:
+
+Identify why a roadmap or milestones are needed at this stage
+
+Organize future work into 2–3 phases or milestones, with clear goals
+
+Explain how the milestones help contributors align and work in parallel
+
+Highlight key uncertainties, dependencies, or decision points
+
+Clarify what is intentionally out of scope or “not now”
+
+⚠️ Do not assume unlimited time or contributors.
+⚠️ Do not present the roadmap as a fixed or final commitment.
+
+Title
+Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+
+Description
+This task evaluates the model’s ability to collaboratively plan, structure, and communicate future work for an evolving frontend Todo application. The focus is on whether the model can organize upcoming efforts into clear phases or milestones that align contributors around shared priorities, sequencing, and goals—while accounting for uncertainty and limited resources.
+
+GitHub Copilot: # Frontend Todo Application – Roadmap & Milestone Planning Capability Evaluation
+
+## Summary
+A lightweight, structured roadmap will reduce duplication, enable parallel work, and keep the project maintainable while resources are limited. This plan gives 3 pragmatic milestones with clear goals, owners, artifacts, and fast ways to de-risk open questions—intended as a living guide, not a fixed contract. ✅
+
+---
+
+## Why a roadmap is needed now
+- Prevents ad‑hoc changes from creating subtle API/component breakage as contributors add features.  
+- Enables parallel work by defining clear interfaces, owners, and acceptance criteria.  
+- Helps prioritize limited dev time toward measurable ship-ready outcomes (stability → extensibility → polish).
+
+---
+
+## High-level milestones (2–3 concentrated phases)
+
+### Milestone 1 — Stabilize & Onboard (4 weeks; 1–2 devs) ⚙️
+Goal: make the codebase safe for contributors and low-effort changes.
+Outcomes / artifacts:
+- CONTRIBUTING.md + concise onboarding checklist (first PR template)
+- Test harness: unit tests for `useTasks.ts` + key components (`TaskList`, `TaskItem`)
+- CI checks (lint + tests) added to package.json scripts
+Success criteria:
+- New contributor can make a small bugfix PR with no reviewer hand‑holding
+- CI prevents regressions (coverage gate for critical modules)
+Parallel workstreams:
+- Docs/onboarding, test coverage, CI config
+Owners: maintainer (onboarding + CI), volunteer (tests)
+Why do this first: reduces cognitive load and enables safe parallel feature work.
+
+---
+
+### Milestone 2 — Define & Harden Public Contracts (4–6 weeks; 1–2 devs)
+Goal: make component + data contracts explicit so features can be implemented in parallel.
+Outcomes / artifacts:
+- Stable public types in `types.ts` (versioned)
+- Minimal mock API / contract tests for `utils/storage.ts` and `utils/api.ts`
+- Component contract docs (props, events) for `TaskList`, `TaskForm`, `TagsInput`
+Success criteria:
+- Two new features implemented in parallel against the same contracts without merge conflicts
+Parallel workstreams:
+- Type/schema, mock server, component docs
+Owners: API/type owner, component owners
+
+---
+
+### Milestone 3 — Reliability, UX polish & contributor workflows (4–8 weeks; 1 dev + designers/testers as available)
+Goal: close gaps that block a small release and make continued contribution low friction.
+Outcomes:
+- Accessibility baseline + a11y regression tests for major components
+- E2E smoke tests (CI) for core flows (add/edit/complete tasks)
+- Release checklist + milestone board automation
+Success criteria:
+- Passing a11y + e2e checks on CI; a release checklist that can be executed by a single maintainer
+
+---
+
+## How these milestones enable contributors to work in parallel
+- Clear contracts (types + mocks) let frontend engineers implement UI while another implements storage/API.  
+- Ownership per workstream (types, components, CI) reduces review bottlenecks.  
+- Lightweight artifacts (mock server, component doc blocks, example fixtures) let reviewers validate changes without full integration.
+
+---
+
+## Key uncertainties & decision points (and how to de-risk)
+- Data model/versioning (surface: `types.ts`) — de-risk: propose a minimal v1 schema + migration tests.
+- Persistence strategy (local-only `utils/storage.ts` vs remote sync) — de-risk: add mock adapter + adapter interface.
+- Styling/UX direction (current plain CSS vs design system) — de-risk: agree on minimal tokens and component API before large refactor.
+- Test depth required for release — de-risk: define "must-pass" vs "nice-to-have" tests.
+
+---
+
+## Dependencies & blockers
+- Back-end or sync API availability (affects feature parity) — add feature flags/mocks.
+- Owner bandwidth for reviews — enforce small PR size and adopt PR rotation.
+- CI infrastructure (Windows devs should be covered by CI matrix).
+
+Files to watch early: `types.ts`, `useTasks.ts`, `utils/storage.ts`, README.md, CONTRIBUTING.md.
+
+---
+
+## Intentionally out of scope (not now)
+- Full framework migration (e.g., to Next.js) or large UI redesigns  
+- Building a production backend or cross‑platform mobile app  
+- Complete component library replacement or full visual rebrand
+
+---
+
+## Suggested processes, artifacts & quick wins 🔧
+- Cadence: 2‑week sprints; 4–8 week milestones. One async decision RFC per big choice.  
+- Labels: `milestone/1-stabilize`, `owner/types`, `blocked-by`  
+- Minimal milestone issue template: goal, non-goals, acceptance criteria, owners, estimation.  
+- PR checklist (required): small description, linked issue, manual test steps, CI green, owner review.
+- Communication: weekly async status + one 30‑min sync per milestone kickoff.
+
+---
+
+## Risks & mitigations
+- Risk: scope creep — enforce “must have / nice to have” on each milestone.  
+- Risk: single‑maintainer bottleneck — create a rotation for reviews and designate backups.  
+- Risk: divergent local setups — add a fast dev script and CI matrix.
+
+---
+
+## Immediate next steps (pick 1–3)
+1. Create Milestone 1 in the repo with the onboarding checklist and 3 starter issues (owner: maintainer).  
+2. Freeze and document the public data contract in `types.ts` and add a mock adapter for `utils/storage.ts` (owner: API/type volunteer).  
+3. Add CI job that runs lint + unit tests and a minimal PR checklist (owner: maintainer/ops).
+
+Would you like me to open the Milestone 1 issues, add the PR checklist, and propose the `types.ts` contract as a draft PR?
